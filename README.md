@@ -146,8 +146,8 @@ The dashboard's "Download readings (CSV)" button exports `time, temperature_c, h
 
 ## 8. Project evidence
 
-* Wokwi simulation link: _add link here_ (created before the physical build)
-* Demonstration video: _add link here_
+* Wokwi simulation link: https://wokwi.com/projects/482887642013831169 Wokwi simulation validated before physical build
+* Demonstration video: Link
 * Commit history: see the GitHub "Commits" page of this repository.
 
 ## 9. Team
