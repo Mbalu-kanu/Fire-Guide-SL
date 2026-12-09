@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#101827">
+    <meta name="description" content="FIREGUARD-SL Smart Fire Warning System">
+
+    <!-- Installable app (Add to Home Screen) -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="data:image/png;base64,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">
+    <link rel="apple-touch-icon" href="data:image/png;base64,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">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="FIREGUARD">
+
+    <title>FIREGUARD-SL | Fire Monitoring</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+.topbar {
+    background: #182438;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #29384e;
+    gap: 15px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    display: grid;
+    place-items: center;
+    background: #382322;
+    padding: 10px;
+    border-radius: 12px;
+}
+
+.brand h1 {
+    font-size: 20px;
+    letter-spacing: 1px;
+}
+
+.brand p {
+    color: #aab7ca;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.connection {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #aab7ca;
+    font-size: 13px;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ef4444;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.eyebrow {
+    color: #f59e0b;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.welcome h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.welcome p:last-child {
+    color: #aab7ca;
+    font-size: 14px;
+}
+
+.main-status {
+    background: #123c32;
+    border: 1px solid #21765a;
+    padding: 25px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 35px;
+    transition: 0.3s;
+}
+
+.main-status.warning {
+    background: #493514;
+    border-color: #b7791f;
+}
+
+.main-status.danger {
+    background: #4a2025;
+    border-color: #dc4545;
+}
+
+.status-icon {
+    flex-shrink: 0;
+    background: #21765a;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+}
+
+.main-status.warning .status-icon {
+    background: #b7791f;
+}
+
+.main-status.danger .status-icon {
+    background: #dc4545;
+}
+
+.main-status p {
+    font-size: 11px;
+    color: #c4d6ce;
+    margin-bottom: 5px;
+}
+
+.main-status h2 {
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.main-status span {
+    color: #d0d9d5;
+    font-size: 13px;
+}
+
+.sensor-section {
+    margin-bottom: 35px;
+}
+
+.sensor-section h3,
+.device-card h3,
+.alerts-card h3 {
+    margin-bottom: 18px;
+    font-size: 17px;
+}
+
+.sensor-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.sensor-card,
+.device-card,
+.alerts-card {
+    background: #182438;
+    border: 1px solid #29384e;
+    border-radius: 15px;
+    padding: 22px;
+}
+
+.sensor-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #b8c5d6;
+    font-size: 14px;
+}
+
+.sensor-icon {
+    display: inline-flex;
+}
+
+.sensor-card h2 {
+    font-size: 35px;
+    margin: 20px 0 8px;
+}
+
+.sensor-card h2 small {
+    font-size: 16px;
+    color: #aab7ca;
+}
+
+.sensor-card p {
+    font-size: 12px;
+    color: #8999af;
+}
+
+.device-card {
+    margin-bottom: 25px;
+}
+
+.device-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 14px 0;
+    border-bottom: 1px solid #29384e;
+    font-size: 13px;
+}
+
+.device-row:last-child {
+    border-bottom: none;
+}
+
+.device-row span {
+    color: #aab7ca;
+}
+
+.device-row strong {
+    text-align: right;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.alert-count {
+    background: #382322;
+    color: #ff8c80;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.empty-alerts {
+    text-align: center;
+    padding: 25px;
+    color: #aab7ca;
+}
+
+.empty-alerts span {
+    display: inline-flex;
+    color: #5b6b82;
+}
+
+.empty-alerts p {
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.alert-item {
+    padding: 13px;
+    border-bottom: 1px solid #29384e;
+    font-size: 13px;
+    color: #e5eaf1;
+}
+
+.alert-item small {
+    display: block;
+    color: #8999af;
+    margin-top: 5px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #8999af;
+    font-size: 12px;
+    line-height: 1.8;
+    border-top: 1px solid #29384e;
+}
+
+@media (max-width: 600px) {
+    .topbar {
+        padding: 15px;
+    }
+
+    .brand h1 {
+        font-size: 16px;
+    }
+
+    .connection {
+        font-size: 11px;
+    }
+
+    .container {
+        padding: 25px 15px;
+    }
+
+    .welcome h2 {
+        font-size: 23px;
+    }
+
+    .sensor-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .device-row {
+        font-size: 12px;
+    }
+}
+/* ---------- v2 additions ---------- */
+.main-status.offline {
+    background: #1f2937;
+    border-color: #475569;
+}
+
+.main-status.offline .status-icon {
+    background: #475569;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.action-card {
+    border-radius: 16px;
+    padding: 22px;
+    margin: -15px 0 35px;
+    border: 1px solid;
+}
+
+.action-card.danger  { background: #3a1519; border-color: #dc4545; }
+.action-card.warning { background: #3a2a10; border-color: #b7791f; }
+.action-card.offline { background: #1b2433; border-color: #475569; }
+
+.action-card h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.action-card ol {
+    padding-left: 20px;
+    line-height: 1.7;
+    font-size: 14px;
+    color: #e5eaf1;
+}
+
+.call-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+}
+
+.panel {
+    background: #182438;
+    border: 1px solid #29384e;
+    border-radius: 15px;
+    padding: 22px;
+    margin-bottom: 25px;
+}
+
+.panel h3 {
+    margin-bottom: 16px;
+    font-size: 17px;
+}
+
+#trendChart {
+    width: 100%;
+    height: 170px;
+    display: block;
+}
+
+.legend {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    font-size: 12px;
+    color: #aab7ca;
+}
+
+.legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sw {
+    width: 16px;
+    height: 3px;
+    display: inline-block;
+}
+
+.sw-temp   { background: #f97316; }
+.sw-warn   { background: #eab308; }
+.sw-danger { background: #ef4444; }
+
+.control-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.control-grid.two {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid #3b4d66;
+    color: #e5eaf1;
+    background: #1f2d45;
+    min-height: 48px;
+}
+
+.btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.btn.active {
+    border-color: #22c55e;
+    color: #86efac;
+}
+
+.btn-danger {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: #fff;
+}
+
+.btn-outline {
+    background: transparent;
+}
+
+.hint {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #8999af;
+    line-height: 1.6;
+}
+
+.hint.lead {
+    margin: -6px 0 14px;
+}
+
+.alert-item.danger  strong { color: #f87171; }
+.alert-item.warning strong { color: #fbbf24; }
+.alert-item.fault   strong { color: #fbbf24; }
+.alert-item.offline strong { color: #94a3b8; }
+
+.device-row strong {
+    line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+    .control-grid,
+    .control-grid.two {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+            </div>
+            <div>
+                <h1>FIREGUARD-SL</h1>
+                <p>Smart Fire Warning System</p>
+            </div>
+        </div>
+
+        <div class="connection">
+            <span class="status-dot"></span>
+            <span id="connectionStatus">Connecting</span>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <p class="eyebrow">MONITORING DASHBOARD</p>
+            <h2>System Overview</h2>
+            <p>Monitor your home and stay protected.</p>
+        </section>
+
+        <!-- Main status -->
+        <section class="main-status offline" id="mainStatus">
+            <div class="status-icon" id="statusIcon">…</div>
+            <div>
+                <p>CURRENT SYSTEM STATUS</p>
+                <h2 id="systemStatus">WAITING</h2>
+                <span id="statusMessage">Waiting for the FIREGUARD device to send data.</span>
+            </div>
+        </section>
+
+        <!-- What to do (shown on WARNING / DANGER / FAULT) -->
+        <section class="action-card hidden" id="actionCard">
+            <h3 id="actionTitle">What to do now</h3>
+            <ol id="actionList"></ol>
+            <div class="call-row" id="callRow">
+                <a class="btn btn-danger" href="tel:113">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    Call Fire Force 113
+                </a>
+                <a class="btn btn-outline" href="tel:300">Freetown HQ 300</a>
+            </div>
+        </section>
+
+        <!-- Readings -->
+        <section class="sensor-section">
+            <h3>Environmental Readings</h3>
+            <div class="sensor-grid">
+                <div class="sensor-card">
+                    <div class="sensor-heading">
+                        <span class="sensor-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg></span>
+                        <span>Temperature</span>
+                    </div>
+                    <h2 id="temperature">--<small> °C</small></h2>
+                    <p id="tempCaption">Current temperature</p>
+                </div>
+
+                <div class="sensor-card">
+                    <div class="sensor-heading">
+                        <span class="sensor-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span>
+                        <span>Humidity</span>
+                    </div>
+                    <h2 id="humidity">--<small> %</small></h2>
+                    <p>Current humidity level</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trend -->
+        <section class="panel">
+            <div class="section-heading">
+                <h3>Temperature, last 10 minutes</h3>
+            </div>
+            <canvas id="trendChart" height="170"></canvas>
+            <div class="legend">
+                <span><i class="sw sw-temp"></i>Temperature</span>
+                <span><i class="sw sw-warn"></i>Warning 38 °C</span>
+                <span><i class="sw sw-danger"></i>Danger 45 °C</span>
+            </div>
+        </section>
+
+        <!-- Controls -->
+        <section class="panel">
+            <h3>Alarm Controls</h3>
+            <div class="control-grid">
+                <button class="btn btn-outline" id="btnTest">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                    Test alarm
+                </button>
+                <button class="btn btn-outline" id="btnSilence">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+                    Silence buzzer 2 min
+                </button>
+                <button class="btn btn-outline" id="btnPhoneAlarm">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                    <span id="phoneAlarmLabel">Turn on phone alarm</span>
+                </button>
+            </div>
+            <p class="hint" id="controlHint">Silence only quiets the buzzer for 2 minutes. The lights stay on, and the buzzer comes back at once if the danger gets worse.</p>
+        </section>
+
+        <!-- Device -->
+        <section class="device-card">
+            <h3>Device Information</h3>
+            <div class="device-row"><span>Device name</span><strong>FIREGUARD-SL ESP32</strong></div>
+            <div class="device-row"><span>Device</span><strong id="deviceConnection">Waiting</strong></div>
+            <div class="device-row"><span>Last update</span><strong id="lastUpdate">Waiting for data</strong></div>
+            <div class="device-row"><span>Buzzer</span><strong id="buzzerState">Armed</strong></div>
+            <div class="device-row"><span>Alarm rules</span><strong>Warning 38 °C or +4 °C/min<br>Danger 45 °C or +8 °C/min</strong></div>
+        </section>
+
+        <!-- Alerts -->
+        <section class="alerts-card">
+            <div class="section-heading">
+                <h3>Recent Alerts</h3>
+                <span class="alert-count" id="alertCount">0</span>
+            </div>
+            <div id="alertHistory" class="empty-alerts"></div>
+        </section>
+
+        <!-- Data -->
+        <section class="panel">
+            <h3>Data</h3>
+            <p class="hint lead">Readings are saved on this phone only. Download them as an open CSV file for reports or Excel.</p>
+            <div class="control-grid two">
+                <button class="btn btn-outline" id="btnCsv">Download readings (CSV)</button>
+                <button class="btn btn-outline" id="btnClear">Clear saved data</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>FIREGUARD-SL © 2026 · Open source (MIT)</p>
+        <p>Protecting lives through technology.</p>
+        <p>Educational prototype. Not a certified fire alarm.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/mqtt@5/dist/mqtt.min.js"></script>
+    <script>
+/* FIREGUARD-SL dashboard. Licence: MIT */
+
+// ---------------- Settings (must match the ESP32 sketch) ----------------
+const MQTT_URL     = "wss://broker.hivemq.com:8884/mqtt";
+const TOPIC_DATA   = "fireguard-sl/conrad643/readings";
+const TOPIC_STATUS = "fireguard-sl/conrad643/status";
+const TOPIC_CMD    = "fireguard-sl/conrad643/cmd";
+const STALE_MS     = 15000;     // no reading for 15 s = device offline
+const TEMP_WARNING = 38;
+const TEMP_DANGER  = 45;
+const HISTORY_MAX  = 300;       // 300 x 2 s = 10 minutes
+const STORE_KEY    = "fireguard-sl-v1";
+
+// ---------------- Elements ----------------
+const $ = (id) => document.getElementById(id);
+const el = {
+    temperature: $("temperature"), humidity: $("humidity"), tempCaption: $("tempCaption"),
+    systemStatus: $("systemStatus"), statusMessage: $("statusMessage"), mainStatus: $("mainStatus"),
+    statusIcon: $("statusIcon"), connectionStatus: $("connectionStatus"),
+    deviceConnection: $("deviceConnection"), lastUpdate: $("lastUpdate"), buzzerState: $("buzzerState"),
+    alertHistory: $("alertHistory"), alertCount: $("alertCount"),
+    actionCard: $("actionCard"), actionTitle: $("actionTitle"), actionList: $("actionList"), callRow: $("callRow"),
+    chart: $("trendChart"), controlHint: $("controlHint"),
+    btnTest: $("btnTest"), btnSilence: $("btnSilence"), btnPhoneAlarm: $("btnPhoneAlarm"),
+    phoneAlarmLabel: $("phoneAlarmLabel"), btnCsv: $("btnCsv"), btnClear: $("btnClear")
+};
+
+const BELL_SVG = `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>`;
+
+// ---------------- State (kept on the phone so a reload loses nothing) ----------------
+let state = { alerts: [], history: [] };
+try {
+    const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+    if (saved && Array.isArray(saved.alerts) && Array.isArray(saved.history)) state = saved;
+} catch (e) { /* storage not available: keep in memory */ }
+
+function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
+}
+
+let client = null;
+let brokerOnline = false;
+let deviceOnline = false;
+let lastDataTime = 0;
+let lastStatus = "";
+let previousAlertStatus = "";
+
+// ---------------- Status screen ----------------
+const ACTIONS = {
+    DANGER: {
+        title: "Possible fire: act now",
+        steps: [
+            "Get everyone out of the house now. Do not stop to collect things.",
+            "Close doors behind you to slow the fire.",
+            "Call the National Fire Force on 113 (Freetown HQ 300).",
+            "Do not go back inside. Never throw water on an electrical or oil fire."
+        ],
+        call: true
+    },
+    WARNING: {
+        title: "Check the room",
+        steps: [
+            "Look for the heat source: cooking pot, coal pot, candle, iron or a hot socket.",
+            "Turn off or remove it if it is safe to do so.",
+            "Open a window or door to let heat out.",
+            "If you see smoke or flames, leave and call 113."
+        ],
+        call: false
+    },
+    FAULT: {
+        title: "Sensor problem",
+        steps: [
+            "The temperature sensor is not answering, so the house is NOT being watched.",
+            "Check the DHT11 wires: DATA on D4, + on 3V3, minus on GND.",
+            "Restart the device by unplugging and plugging the USB cable."
+        ],
+        call: false
+    },
+    OFFLINE: {
+        title: "Dashboard has no data",
+        steps: [
+            "The alarm in the house still works on its own (lights and buzzer).",
+            "Check the device has power and the WiFi or hotspot is on.",
+            "This page reconnects by itself when the device is back."
+        ],
+        call: false
+    }
+};
+
+function renderStatus(status, reason) {
+    const map = {
+        SAFE:     { icon: "✓", cls: "",        msg: "No warning conditions detected." },
+        WARNING:  { icon: "!", cls: "warning", msg: `Warning: ${reason || "temperature rising"}. Please check the area.` },
+        DANGER:   { icon: "!", cls: "danger",  msg: `Possible fire: ${reason || "high temperature"}. Leave the house now.` },
+        FAULT:    { icon: "?", cls: "warning", msg: "Sensor not responding. The house is not being watched." },
+        STARTING: { icon: "…", cls: "offline", msg: "Device is starting up." },
+        OFFLINE:  { icon: "–", cls: "offline", msg: brokerOnline
+                        ? "No data from the device. The alarm in the house still works on its own."
+                        : "This phone has no internet connection. Trying again…" }
+    };
+    const s = map[status] || map.SAFE;
+
+    el.systemStatus.textContent = status;
+    el.statusMessage.textContent = s.msg;
+    el.statusIcon.textContent = s.icon;
+    el.mainStatus.className = "main-status" + (s.cls ? " " + s.cls : "");
+
+    const a = ACTIONS[status];
+    if (a) {
+        el.actionCard.classList.remove("hidden");
+        el.actionCard.className = "action-card " + (status === "DANGER" ? "danger" : status === "OFFLINE" ? "offline" : "warning");
+        el.actionTitle.textContent = a.title;
+        el.actionList.innerHTML = a.steps.map((x) => `<li>${x}</li>`).join("");
+        el.callRow.style.display = a.call ? "flex" : "none";
+    } else {
+        el.actionCard.classList.add("hidden");
+    }
+
+    // Record alerts only when the state changes to something that needs attention
+    if (status !== previousAlertStatus && ["WARNING", "DANGER", "FAULT", "OFFLINE"].includes(status) && previousAlertStatus !== "") {
+        addAlert(status, s.msg);
+    }
+    if (status !== "STARTING") previousAlertStatus = status;
+
+    if (status !== lastStatus) {
+        lastStatus = status;
+        phoneAlarm.update(status);
+    }
+}
+
+// ---------------- Incoming data ----------------
+function onReading(data) {
+    lastDataTime = Date.now();
+    setDevice(true);
+
+    const num = (v) => (v === null || v === undefined ? NaN : Number(v));
+    const t = num(data.temperature), h = num(data.humidity), r = num(data.rise);
+
+    el.temperature.innerHTML = Number.isFinite(t) ? `${t.toFixed(1)}<small> °C</small>` : `--<small> °C</small>`;
+    el.humidity.innerHTML = Number.isFinite(h) ? `${h.toFixed(0)}<small> %</small>` : `--<small> %</small>`;
+    el.tempCaption.textContent = Number.isFinite(r)
+        ? `Change in last minute: ${r >= 0 ? "+" : ""}${r.toFixed(1)} °C`
+        : "Current temperature";
+
+    el.buzzerState.textContent = data.silenced ? "Silenced (2 min)" : "Armed";
+    el.lastUpdate.textContent = new Date().toLocaleTimeString();
+
+    const status = String(data.status || "SAFE").toUpperCase();
+    renderStatus(status, data.reason || "");
+
+    if (Number.isFinite(t)) {
+        state.history.push({ time: new Date().toISOString(), temperature: t, humidity: Number.isFinite(h) ? h : null, rise: Number.isFinite(r) ? r : null, status });
+        if (state.history.length > HISTORY_MAX) state.history.splice(0, state.history.length - HISTORY_MAX);
+        save();
+        drawChart();
+    }
+}
+
+function setDevice(online) {
+    deviceOnline = online;
+    el.deviceConnection.textContent = online ? "Online" : "Offline";
+    el.btnTest.disabled = !online || !brokerOnline;
+    el.btnSilence.disabled = !online || !brokerOnline;
+    updateTopPill();
+}
+
+function updateTopPill() {
+    let text = "Connecting", color = "#f59e0b";
+    if (brokerOnline && deviceOnline) { text = "Connected"; color = "#22c55e"; }
+    else if (brokerOnline && !deviceOnline && !lastDataTime) { text = "Waiting for device"; color = "#f59e0b"; }
+    else if (brokerOnline && !deviceOnline) { text = "Device offline"; color = "#ef4444"; }
+    else if (!navigator.onLine) { text = "No internet"; color = "#ef4444"; }
+    el.connectionStatus.textContent = text;
+    document.querySelector(".status-dot").style.background = color;
+}
+
+// ---------------- MQTT link ----------------
+function connect() {
+    if (typeof mqtt === "undefined") {
+        el.statusMessage.textContent = "Could not load the connection library. Check internet and reload.";
+        return;
+    }
+    client = mqtt.connect(MQTT_URL, {
+        clientId: "fireguard-web-" + Math.random().toString(16).slice(2, 10),
+        reconnectPeriod: 3000,
+        connectTimeout: 10000,
+        clean: true
+    });
+
+    client.on("connect", () => {
+        brokerOnline = true;
+        client.subscribe([TOPIC_DATA, TOPIC_STATUS]);
+        updateTopPill();
+        setDevice(deviceOnline);
+    });
+
+    client.on("message", (topic, payload) => {
+        const text = payload.toString();
+        if (topic === TOPIC_STATUS) {
+            if (text === "offline") { setDevice(false); renderStatus("OFFLINE"); }
+            return;
+        }
+        try { onReading(JSON.parse(text)); }
+        catch (e) { console.error("Bad message from device:", e); }
+    });
+
+    client.on("offline", () => { brokerOnline = false; updateTopPill(); setDevice(deviceOnline); });
+    client.on("close", () => { brokerOnline = false; updateTopPill(); });
+    client.on("error", (e) => console.error("MQTT error:", e));
+}
+
+function sendCommand(cmd, doneText) {
+    if (!client || !brokerOnline || !deviceOnline) return;
+    client.publish(TOPIC_CMD, cmd);
+    el.controlHint.textContent = doneText;
+}
+
+// Watchdog: no data for too long means the device is offline
+setInterval(() => {
+    if (lastDataTime && Date.now() - lastDataTime > STALE_MS && deviceOnline) {
+        setDevice(false);
+        renderStatus("OFFLINE");
+    }
+    if (!lastDataTime && Date.now() - startTime > STALE_MS && lastStatus !== "OFFLINE") {
+        renderStatus("OFFLINE");
+    }
+    updateTopPill();
+}, 3000);
+const startTime = Date.now();
+
+window.addEventListener("online", updateTopPill);
+window.addEventListener("offline", updateTopPill);
+
+// ---------------- Alerts ----------------
+function addAlert(status, message) {
+    state.alerts.unshift({ status, message, time: new Date().toLocaleString() });
+    state.alerts = state.alerts.slice(0, 20);
+    save();
+    displayAlerts();
+}
+
+function displayAlerts() {
+    el.alertCount.textContent = state.alerts.length;
+    if (state.alerts.length === 0) {
+        el.alertHistory.className = "empty-alerts";
+        el.alertHistory.innerHTML = `<span>${BELL_SVG}</span><p>No alerts recorded yet.</p>`;
+        return;
+    }
+    el.alertHistory.className = "";
+    el.alertHistory.innerHTML = state.alerts.map((a) => `
+        <div class="alert-item ${a.status.toLowerCase()}">
+            <strong>${a.status}</strong> ${a.message}
+            <small>${a.time}</small>
+        </div>`).join("");
+}
+
+// ---------------- Trend chart (no library) ----------------
+function drawChart() {
+    const c = el.chart;
+    const dpr = window.devicePixelRatio || 1;
+    const w = c.clientWidth, h = 170;
+    c.width = w * dpr; c.height = h * dpr;
+    const g = c.getContext("2d");
+    g.scale(dpr, dpr);
+    g.clearRect(0, 0, w, h);
+
+    const pts = state.history.slice(-HISTORY_MAX);
+    const pad = { l: 34, r: 8, t: 10, b: 18 };
+    const temps = pts.map((p) => p.temperature);
+    const lo = Math.floor(Math.min(25, ...temps) - 1);
+    const hi = Math.ceil(Math.max(50, ...temps) + 1);
+    const y = (v) => pad.t + (h - pad.t - pad.b) * (1 - (v - lo) / (hi - lo));
+    const x = (i) => pad.l + (w - pad.l - pad.r) * (pts.length <= 1 ? 1 : i / (HISTORY_MAX - 1));
+
+    // grid + labels
+    g.font = "11px Arial"; g.fillStyle = "#8999af"; g.strokeStyle = "#29384e"; g.lineWidth = 1;
+    for (let v = Math.ceil(lo / 5) * 5; v <= hi; v += 5) {
+        g.beginPath(); g.moveTo(pad.l, y(v)); g.lineTo(w - pad.r, y(v)); g.stroke();
+        g.fillText(v + "°", 4, y(v) + 4);
+    }
+    g.fillText("10 min ago", pad.l, h - 3);
+    g.fillText("now", w - pad.r - 22, h - 3);
+
+    // thresholds
+    [[TEMP_WARNING, "#eab308"], [TEMP_DANGER, "#ef4444"]].forEach(([v, col]) => {
+        g.setLineDash([5, 4]); g.strokeStyle = col; g.lineWidth = 1.5;
+        g.beginPath(); g.moveTo(pad.l, y(v)); g.lineTo(w - pad.r, y(v)); g.stroke();
+    });
+    g.setLineDash([]);
+
+    if (pts.length === 0) {
+        g.fillStyle = "#8999af"; g.font = "13px Arial";
+        g.fillText("Waiting for readings…", w / 2 - 70, h / 2);
+        return;
+    }
+    // shift so newest point sits on the right edge
+    const offset = HISTORY_MAX - pts.length;
+    g.strokeStyle = "#f97316"; g.lineWidth = 2.5; g.lineJoin = "round";
+    g.beginPath();
+    pts.forEach((p, i) => {
+        const X = x(i + offset), Y = y(p.temperature);
+        i === 0 ? g.moveTo(X, Y) : g.lineTo(X, Y);
+    });
+    g.stroke();
+    const last = pts[pts.length - 1];
+    g.fillStyle = "#f97316";
+    g.beginPath(); g.arc(x(pts.length - 1 + offset), y(last.temperature), 4, 0, Math.PI * 2); g.fill();
+}
+window.addEventListener("resize", drawChart);
+
+// ---------------- Phone alarm (sound + vibration) ----------------
+const phoneAlarm = {
+    enabled: false, ctx: null, timer: null,
+    enable() {
+        try {
+            this.ctx = this.ctx || new (window.AudioContext || window.webkitAudioContext)();
+            this.ctx.resume();
+            this.enabled = true;
+            this.beep(880, 0.15);
+        } catch (e) { this.enabled = false; }
+        el.phoneAlarmLabel.textContent = this.enabled ? "Phone alarm on" : "Sound not supported";
+        el.btnPhoneAlarm.classList.toggle("active", this.enabled);
+        this.update(lastStatus);
+    },
+    disable() {
+        this.enabled = false; this.stop();
+        el.phoneAlarmLabel.textContent = "Turn on phone alarm";
+        el.btnPhoneAlarm.classList.remove("active");
+    },
+    beep(freq, dur) {
+        if (!this.ctx) return;
+        const o = this.ctx.createOscillator(), v = this.ctx.createGain();
+        o.type = "square"; o.frequency.value = freq;
+        v.gain.value = 0.2;
+        o.connect(v); v.connect(this.ctx.destination);
+        o.start(); o.stop(this.ctx.currentTime + dur);
+    },
+    stop() { clearInterval(this.timer); this.timer = null; },
+    update(status) {
+        this.stop();
+        if (!this.enabled) return;
+        if (status === "DANGER") {
+            let hi = false;
+            this.timer = setInterval(() => { hi = !hi; this.beep(hi ? 1200 : 800, 0.35); }, 400);
+            if (navigator.vibrate) navigator.vibrate([500, 200, 500, 200, 500]);
+        } else if (status === "WARNING") {
+            this.timer = setInterval(() => this.beep(1000, 0.12), 2000);
+            if (navigator.vibrate) navigator.vibrate(300);
+        }
+    }
+};
+
+// ---------------- CSV export (open data) ----------------
+function downloadCsv() {
+    const rows = [["time", "temperature_c", "humidity_pct", "rise_c_per_min", "status"]]
+        .concat(state.history.map((p) => [p.time, p.temperature, p.humidity ?? "", p.rise ?? "", p.status]));
+    const csv = rows.map((r) => r.join(",")).join("\n");
+    const blob = new Blob([csv], { type: "text/csv" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `fireguard-sl-readings-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a); a.click(); a.remove();
+}
+
+// ---------------- Buttons ----------------
+el.btnTest.addEventListener("click", () => sendCommand("test", "Test sent: all lights and the buzzer in the house should come on for 3 seconds."));
+el.btnSilence.addEventListener("click", () => sendCommand("silence", "Buzzer silenced for 2 minutes. Lights stay on. It comes back if danger gets worse."));
+el.btnPhoneAlarm.addEventListener("click", () => (phoneAlarm.enabled ? phoneAlarm.disable() : phoneAlarm.enable()));
+el.btnCsv.addEventListener("click", downloadCsv);
+el.btnClear.addEventListener("click", () => {
+    if (!confirm("Clear saved readings and alerts on this phone?")) return;
+    state = { alerts: [], history: [] }; save(); displayAlerts(); drawChart();
+});
+
+// ---------------- Start ----------------
+setDevice(false);
+displayAlerts();
+drawChart();
+connect();
+
+</script>
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                if (location.protocol.startsWith("http")) navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+            });
+        }
+    </script>
+</body>
+</html>
